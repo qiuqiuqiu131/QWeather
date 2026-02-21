@@ -35,7 +35,7 @@ import androidx.compose.material.icons.outlined.Waves
 import androidx.compose.ui.graphics.vector.ImageVector
 
 fun getWeatherURL(id: String): String {
-    return "https://a.hecdn.net/img/common/icon/202106d/${id}.png"
+    return "http://223.4.178.151/weather-ic/color-128/${id}.png"
 }
 
 fun String.toMaterialIcon(): ImageVector {

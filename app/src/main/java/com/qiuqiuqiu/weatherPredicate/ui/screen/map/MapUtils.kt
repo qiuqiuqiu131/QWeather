@@ -202,7 +202,7 @@ fun rememberMapViewWithLifecycle(): MapView {
 suspend fun getWeatherIcon(context: Context, iconCode: String, size: Int): BitmapDescriptor? {
     return withContext(Dispatchers.IO) {
         try {
-            val url = "https://a.hecdn.net/img/common/icon/202106d/${iconCode}.png"
+            val url = "http://223.4.178.151/weather-ic/color-128/${iconCode}.png"
             val bitmap = Glide.with(context)
                 .asBitmap()
                 .load(url)

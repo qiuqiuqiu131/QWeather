@@ -346,7 +346,7 @@ class WeatherDetailViewModel @Inject constructor(
 fun getWeatherIconBitmap(icon: String, context: Context): Bitmap {
     return Glide.with(context)
         .asBitmap()
-        .load("https://a.hecdn.net/img/common/icon/202106d/$icon.png")
+        .load("http://223.4.178.151/weather-ic/color-64/$icon.png")
         .submit(48, 48)
         .get()
 }

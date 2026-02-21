@@ -38,7 +38,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun CustomLineChartViewPreview() {
     val now = OffsetDateTime.of(LocalDateTime.of(2025, 9, 13, 12, 0), ZoneOffset.UTC)
-    val url = "https://a.hecdn.net/img/common/icon/202106d/101.png"
+    val url = "http://223.4.178.151/weather-ic/color-128/101.png"
     val context = androidx.compose.ui.platform.LocalContext.current
 
     var iconBitmap by remember { mutableStateOf<Bitmap?>(null) }
