@@ -20,15 +20,15 @@ class MapWeatherManager @Inject constructor(val weatherService: IQWeatherService
     IMapWeatherManager {
 
     // 缓存结构，key为城市id，value为Pair<CityWeather, 缓存时间戳>
-    private val cache = ConcurrentHashMap<String, Pair<CityWeather, Long>>()
+    private val cache = ConcurrentHashMap<String, Pair<CityWeather, Long>>()//用以同时加载多个城市的天气，多线程同时读写缓存
     private val cacheDuration = 10 * 60 * 1000 // 10分钟，单位毫秒
 
     override suspend fun getManualCitiesWeather(): List<CityWeather> {
         val now = System.currentTimeMillis()
-        return coroutineScope {
+        return coroutineScope {//协程作用域
             val tasks =
                 provinceCapitals.map { city ->
-                    async {
+                    async {//协程并发加载
                         val cached = cache[city.id]
                         if (cached != null && now - cached.second < cacheDuration) {
                             cached.first
@@ -55,8 +55,8 @@ class MapWeatherManager @Inject constructor(val weatherService: IQWeatherService
     override suspend fun getMapCityWeather(
         longitude: Double,
         latitude: Double
-    ): CityCurrentWeather =
-        coroutineScope {
+    ): CityCurrentWeather =// 并发调用两个 API：实时天气 + 实时空气质量
+        coroutineScope {//
             val weatherNowTask = async { weatherService.getWeatherNow("$longitude,$latitude") }
             val airNowTask = async { weatherService.getAirCurrent(longitude, latitude) }
 
